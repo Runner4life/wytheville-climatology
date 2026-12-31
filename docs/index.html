@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Historical temperature analysis of Southwestern Virginia and the contiguous United States, 1930–2025.">
+<title>Historical Temperature Trends | Southwestern Virginia</title>
+
+<style>
+:root {
+  --navy: #10243a;
+  --blue: #245b83;
+  --light: #eef3f7;
+  --text: #263442;
+  --muted: #657585;
+  --accent: #d66b3d;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: #f5f7f9;
+  line-height: 1.7;
+}
+
+nav {
+  background: var(--navy);
+  padding: 14px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav .brand {
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+nav a {
+  color: #dce8f1;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 13px;
+}
+
+nav a:hover { color: white; }
+
+.hero {
+  background: linear-gradient(135deg, #10243a, #245b83);
+  color: white;
+  padding: 85px 8% 75px;
+}
+
+.hero .eyebrow {
+  color: #b9d6e9;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  max-width: 900px;
+  font-size: clamp(34px, 5vw, 55px);
+  line-height: 1.15;
+  margin: 18px 0;
+}
+
+.hero p {
+  max-width: 760px;
+  color: #d9e6ef;
+  font-size: 18px;
+}
+
+.hero .period {
+  margin-top: 25px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 25px;
+}
+
+section { padding: 65px 0; }
+
+section h2 {
+  color: var(--navy);
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 800px;
+  margin-bottom: 32px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  border: 1px solid #e0e6eb;
+}
+
+.card h3 {
+  color: var(--blue);
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+.figure {
+  background: white;
+  padding: 22px;
+  margin: 28px 0;
+  border-radius: 8px;
+  border: 1px solid #e0e6eb;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 15px auto;
+}
+
+.figure h3 {
+  color: var(--navy);
+  margin-top: 0;
+}
+
+.figure figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.note {
+  background: #edf3f8;
+  border-left: 4px solid var(--blue);
+  padding: 20px 24px;
+  margin: 25px 0;
+  border-radius: 4px;
+}
+
+.methods {
+  background: var(--light);
+}
+
+ul { padding-left: 22px; }
+
+li { margin-bottom: 8px; }
+
+footer {
+  background: var(--navy);
+  color: #dce8f1;
+  padding: 35px 8%;
+  text-align: center;
+  font-size: 13px;
+}
+
+footer a { color: white; }
+
+@media (max-width: 650px) {
+  nav { justify-content: center; }
+  nav a { margin: 0 7px; }
+  .hero { padding: 60px 7%; }
+  section { padding: 45px 0; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="brand">SOUTHWEST VIRGINIA CLIMATE RESEARCH</div>
+  <div>
+    <a href="#overview">Overview</a>
+    <a href="#findings">Findings</a>
+    <a href="#figures">Figures</a>
+    <a href="#methods">Methods</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">Historical Climate Analysis · Research Project</div>
+  <h1>Historical Temperature Trends in Southwestern Virginia</h1>
+  <p>
+    Examining nearly a century of temperature observations across
+    Southwestern Virginia and comparing local station records with
+    statewide and contiguous United States climate trends.
+  </p>
+  <div class="period">1930–2025 | NOAA Climate Data | R Statistical Analysis</div>
+</header>
+
+<main>
+
+<section id="overview">
+<div class="container">
+  <h2>Project Overview</h2>
+  <p class="section-intro">
+    This project investigates long-term changes in air temperature
+    across Southwestern Virginia using historical weather station
+    observations and regional climate datasets. The analysis examines
+    annual temperature anomalies, maximum and minimum temperatures,
+    decadal variability, and statistical trends.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Local Climate Records</h3>
+      <p>Historical observations from Wytheville, Burkes Garden, and Blacksburg, Virginia.</p>
+    </div>
+    <div class="card">
+      <h3>Regional Comparisons</h3>
+      <p>Comparison with NOAA statewide Virginia and contiguous U.S. temperature records.</p>
+    </div>
+    <div class="card">
+      <h3>Time Period</h3>
+      <p>Annual temperature records spanning 1930 through 2025, subject to station availability.</p>
+    </div>
+    <div class="card">
+      <h3>Statistical Analysis</h3>
+      <p>Trend estimation using generalized least squares models with AR(1) autocorrelation.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section id="findings">
+<div class="container">
+  <h2>Key Findings</h2>
+  <p class="section-intro">
+    The analysis identifies substantial differences between local
+    station records and broader regional temperature trends.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Regional Warming</h3>
+      <p>
+        Virginia and the contiguous United States exhibit statistically
+        significant long-term increases in annual average temperature.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Recent Warming</h3>
+      <p>
+        From 1970–2025, both Virginia and the contiguous United States
+        show significant warming in average, maximum, and minimum temperatures.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Local Variability</h3>
+      <p>
+        Individual station records differ from regional trends,
+        highlighting the importance of station history and data quality.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Station Homogeneity</h3>
+      <p>
+        A documented temperature sensor relocation at Burkes Garden
+        in 2018 warrants careful interpretation of its historical record.
+      </p>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Important interpretation:</strong>
+    Local station trends should not automatically be interpreted as
+    representative of regional climate change. Station exposure,
+    relocation, observation practices, and data completeness can
+    influence long-term records.
+  </div>
+</div>
+</section>
+
+<section id="figures">
+<div class="container">
+  <h2>Research Figures</h2>
+  <p class="section-intro">
+    Selected visualizations from the temperature analysis.
+    All temperature anomalies and trends are presented in degrees Fahrenheit.
+  </p>
+
+  <figure class="figure">
+    <h3>Five-Dataset Temperature Overview</h3>
+    <img src="images/Annual/03_five_dataset_overview.png"
+         alt="Five-dataset historical temperature comparison">
+    <figcaption>Comparison of local station observations and regional temperature records.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <h3>Virginia and Contiguous United States</h3>
+    <img src="images/Annual/02_virginia_us_comparison.png"
+         alt="Virginia and United States temperature comparison">
+    <figcaption>Historical statewide and national temperature variability.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <h3>Local Station Comparison</h3>
+    <img src="images/Annual/01_local_station_comparison.png"
+         alt="Local weather station temperature comparison">
+    <figcaption>Historical temperature observations across Southwestern Virginia stations.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <h3>Original Two-Station Historical Comparison</h3>
+    <img src="images/Annual/04_original_two_station_history.png"
+         alt="Original historical comparison between two local stations">
+    <figcaption>Historical comparison of the original local station records.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <h3>Decadal Temperature Anomalies</h3>
+    <img src="images/Decadal/09_decadal_temperature_anomalies.png"
+         alt="Decadal temperature anomaly comparison">
+    <figcaption>Long-term temperature variability summarized by decade.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <h3>Average Temperature (TAVG)</h3>
+    <img src="images/TAVG/07_tavg_anomalies.png"
+         alt="Average temperature anomalies">
+    <figcaption>Historical average temperature anomaly analysis.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <h3>Maximum Temperature (TMAX)</h3>
+    <img src="images/TMAX/05_tmax_anomalies.png"
+         alt="Maximum temperature anomalies">
+    <figcaption>Historical maximum temperature anomaly analysis.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <h3>Minimum Temperature (TMIN)</h3>
+    <img src="images/TMIN/06_tmin_anomalies.png"
+         alt="Minimum temperature anomalies">
+    <figcaption>Historical minimum temperature anomaly analysis.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <h3>Statistical Temperature Trend Comparison</h3>
+    <img src="images/Trends/final_temperature_trend_comparison.png"
+         alt="Full-period and recent-period temperature trend estimates">
+    <figcaption>
+      AR(1) generalized least squares trend estimates with 95% confidence intervals,
+      comparing 1930–2025 and 1970–2025.
+    </figcaption>
+  </figure>
+
+</div>
+</section>
+
+<section id="methods" class="methods">
+<div class="container">
+  <h2>Data and Methodology</h2>
+  <p class="section-intro">
+    The project combines daily station observations with NOAA
+    regional climate time series to evaluate temperature variability
+    and long-term trends.
+  </p>
+
+  <h3>Data Sources</h3>
+  <ul>
+    <li>NOAA Global Historical Climatology Network Daily (GHCN-Daily).</li>
+    <li>NOAA Climate at a Glance — Virginia statewide temperature data.</li>
+    <li>NOAA Climate at a Glance — contiguous United States temperature data.</li>
+  </ul>
+
+  <h3>Processing and Quality Control</h3>
+  <ul>
+    <li>Daily maximum and minimum temperatures converted from tenths of degrees Celsius to Fahrenheit.</li>
+    <li>Daily average temperature calculated from available maximum and minimum observations.</li>
+    <li>Annual records evaluated for completeness.</li>
+    <li>Temperature anomalies calculated relative to a 1931–1960 reference period for the historical station comparison.</li>
+    <li>Station metadata and potential inhomogeneities evaluated as part of interpretation.</li>
+  </ul>
+
+  <h3>Statistical Analysis</h3>
+  <ul>
+    <li>Annual, decadal, and temperature-variable comparisons.</li>
+    <li>Generalized least squares regression with AR(1) temporal autocorrelation.</li>
+    <li>Full-period and recent-period trend estimates.</li>
+    <li>95% confidence intervals and statistical significance testing.</li>
+    <li>Investigation of the documented 2018 Burkes Garden sensor relocation.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Research limitation:</strong>
+    The Burkes Garden station history identifies a 2018 sensor relocation
+    to improve exposure. Statistical evidence of a relative discontinuity
+    is not proof that the relocation caused the observed difference.
+    Its long-term trend estimates therefore require additional caution.
+  </div>
+
+  <h3>Software</h3>
+  <p>
+    Data processing, statistical modeling, and visualization were
+    conducted in R using RStudio and packages including tidyverse,
+    lubridate, nlme, zoo, trend, sandwich, and lmtest.
+  </p>
+</div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Historical Temperature Trends in Southwestern Virginia</strong></p>
+  <p>Research and analysis conducted using NOAA climate datasets and R.</p>
+  <p>
+    <a href="https://github.com/Runner4life/wytheville-climatology">
+      View project source code and documentation on GitHub
+    </a>
+  </p>
+  <p>1930–2025</p>
+</footer>
+
+</body>
+</html>
